@@ -1,6 +1,0 @@
-<!doctype html><meta charset="utf-8"><body>
-<button id="a">A</button> <button id="b">B</button> <span id="s">loading</span>
-<script>
-var T={};Promise.all(['cp_a.txt','cp_b.txt'].map(function(f){return fetch(f+'?'+Date.now()).then(function(r){return r.text()})})).then(function(v){T.a=v[0];T.b=v[1];document.getElementById('s').textContent='ready '+v[0].length+' '+v[1].length});
-['a','b'].forEach(function(k){document.getElementById(k).onclick=function(){navigator.clipboard.writeText(T[k]).then(function(){document.getElementById('s').textContent='copied '+k+' '+T[k].length},function(e){document.getElementById('s').textContent='fail '+e})}});
-</script>
